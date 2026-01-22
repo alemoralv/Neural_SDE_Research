@@ -1,0 +1,35 @@
+{
+  "project": {
+    "name": "Neural_SDE_Research",
+    "description": "Research-grade Neural SDE Market Engine using JAX ecosystem",
+    "version": "0.1.0"
+  },
+  "validation": {
+    "enabled": true,
+    "command": ".claude/commands/validate.md",
+    "run_on_save": false,
+    "run_on_commit": true
+  },
+  "code_style": {
+    "formatter": "ruff",
+    "linter": "ruff",
+    "type_checker": "mypy",
+    "line_length": 100
+  },
+  "testing": {
+    "framework": "pytest",
+    "coverage_threshold": 80,
+    "markers": ["stochastic", "slow", "numerical", "integration"]
+  },
+  "jax_config": {
+    "backend": "cpu",
+    "enable_x64": true,
+    "debug_nans": false
+  },
+  "conventions": {
+    "architecture": "functional_mathematical",
+    "immutability": "preferred",
+    "pure_functions": "enforced_where_possible"
+  }
+}
+

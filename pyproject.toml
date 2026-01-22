@@ -1,0 +1,227 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "neural-sde-research"
+version = "0.1.0"
+description = "Research-grade Neural SDE Market Engine using JAX ecosystem"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Neural SDE Research Team" }
+]
+keywords = [
+    "neural-sde",
+    "stochastic-differential-equations",
+    "jax",
+    "quantitative-finance",
+    "market-simulation",
+    "controlled-differential-equations"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+dependencies = [
+    # Core JAX ecosystem (CPU-only)
+    "jax[cpu]>=0.4.20",
+    "jaxlib>=0.4.20",
+    
+    # Neural network & differential equations
+    "equinox>=0.11.0",
+    "diffrax>=0.5.0",
+    "optax>=0.1.7",
+    "lineax>=0.0.4",
+    
+    # Data handling & numerical
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "pyarrow>=14.0.0",  # Parquet support
+    "yfinance>=0.2.0",  # Stock data fetching
+    
+    # Configuration & validation
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    
+    # Logging
+    "loguru>=0.7.0",
+    
+    # Utilities
+    "tqdm>=4.65.0",
+    "rich>=13.0.0",
+    
+    # CLI
+    "typer>=0.9.0",
+    "matplotlib>=3.7.0",
+    
+    # Dashboard
+    "streamlit>=1.28.0",
+    "plotly>=5.18.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "pytest-xdist>=3.3.0",
+    "hypothesis>=6.82.0",
+    "mypy>=1.5.0",
+    "ruff>=0.1.0",
+    "pre-commit>=3.4.0",
+    "ipython>=8.0.0",
+]
+notebooks = [
+    "jupyter>=1.0.0",
+    "jupyterlab>=4.0.0",
+    "matplotlib>=3.7.0",
+    "seaborn>=0.12.0",
+]
+docs = [
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.0.0",
+    "mkdocstrings[python]>=0.23.0",
+]
+signatory = [
+    # Optional: PyTorch-based signature library (requires torch)
+    # Note: We provide a JAX-native implementation in src/market/signatures.py
+    "signatory>=1.2.6",
+    "torch>=2.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/neural-sde-research"
+Documentation = "https://github.com/neural-sde-research/docs"
+Repository = "https://github.com/neural-sde-research"
+
+[project.scripts]
+nsde-validate = "src.cli:validate"
+nsde = "main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.hatch.envs.default]
+features = ["dev"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_functions = ["test_*"]
+addopts = [
+    "-ra",
+    "-q",
+    "--strict-markers",
+    "--strict-config",
+    "-v",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "stochastic: marks tests involving stochastic processes",
+    "integration: marks integration tests",
+    "numerical: marks numerical precision tests",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+omit = ["*/__init__.py", "*/tests/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+strict_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+show_error_codes = true
+namespace_packages = true
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = [
+    "jax.*",
+    "jaxlib.*",
+    "equinox.*",
+    "diffrax.*",
+    "optax.*",
+]
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+    "ARG", # flake8-unused-arguments
+    "SIM", # flake8-simplify
+]
+ignore = [
+    "E501",   # line too long (handled by formatter)
+    "B008",   # do not perform function calls in argument defaults
+    "B905",   # zip without strict
+    "F722",   # forward-annotation-syntax-error (jaxtyping uses special syntax)
+    "F821",   # undefined-name (jaxtyping dimension variables like T, N, d)
+    "UP037",  # quoted-annotation (jaxtyping requires specific quoting)
+    "SIM108", # if-else-block-instead-of-if-exp (prefer explicit for readability)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"tests/*" = ["ARG001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+force-single-line = false
+lines-after-imports = 2
+
+[tool.pyright]
+# Type checking configuration for JAX/Equinox codebase
+pythonVersion = "3.10"
+typeCheckingMode = "basic"
+
+# JAX ecosystem packages are installed but Pyright can't find stubs
+reportMissingImports = "none"
+reportMissingTypeStubs = "none"
+
+# jaxtyping uses special syntax that Pyright doesn't understand
+reportGeneralTypeIssues = "none"  # For jaxtyping dimension variables
+reportUndefinedVariable = "warning"
+reportUnusedImport = "warning"
+
+# Equinox Modules have dynamic attributes
+reportAttributeAccessIssue = "none"
+

@@ -1,0 +1,236 @@
+# =============================================================================
+# Neural SDE Research - JAX/Python .gitignore
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# JAX Specific
+# -----------------------------------------------------------------------------
+.jax_cache/
+jax_cache/
+*.jax_cache
+__jax_cache__/
+
+# JAX compilation artifacts
+*.xla
+*.hlo
+*.pb
+
+# XLA flags and cache
+.xla_flags
+xla_dump/
+
+# -----------------------------------------------------------------------------
+# Python Core
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# -----------------------------------------------------------------------------
+# Virtual Environments
+# -----------------------------------------------------------------------------
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+Pipfile.lock
+poetry.lock
+
+# -----------------------------------------------------------------------------
+# Testing & Coverage
+# -----------------------------------------------------------------------------
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.hypothesis/
+*.cover
+*.py,cover
+coverage.xml
+*.coveragerc
+
+# -----------------------------------------------------------------------------
+# Type Checking
+# -----------------------------------------------------------------------------
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+.pyre/
+
+# -----------------------------------------------------------------------------
+# IDEs & Editors
+# -----------------------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# Cursor IDE
+.cursor/
+!.claude/
+
+# -----------------------------------------------------------------------------
+# Jupyter Notebooks
+# -----------------------------------------------------------------------------
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+*.ipynb_checkpoints
+profile_default/
+ipython_config.py
+
+# Remove notebook output for cleaner diffs (optional, comment if you want outputs)
+# *.ipynb
+
+# -----------------------------------------------------------------------------
+# Data & Models (Large Files)
+# -----------------------------------------------------------------------------
+data/*
+!data/.gitkeep
+*.csv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.npy
+*.npz
+
+# Trained models and checkpoints
+models/checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.eqx
+checkpoints/
+runs/
+
+# Model artifacts (trained weights are proprietary)
+models/*.eqx
+models/*.json
+models/*
+!models/.gitkeep
+
+# -----------------------------------------------------------------------------
+# Logs & Outputs
+# -----------------------------------------------------------------------------
+logs/
+*.log
+output/
+outputs/*
+!outputs/.gitkeep
+results/*
+!results/.gitkeep
+
+# Loguru specific
+*.log.*
+
+# -----------------------------------------------------------------------------
+# Documentation
+# -----------------------------------------------------------------------------
+docs/_build/
+site/
+.mkdocs/
+
+# -----------------------------------------------------------------------------
+# OS Specific
+# -----------------------------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.Trash-*
+
+# -----------------------------------------------------------------------------
+# Security & Secrets
+# -----------------------------------------------------------------------------
+.env.local
+.env.*.local
+*.pem
+*.key
+secrets/
+.secrets/
+config.local.yaml
+config.local.toml
+
+# -----------------------------------------------------------------------------
+# Temporary Files
+# -----------------------------------------------------------------------------
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# -----------------------------------------------------------------------------
+# Profiling
+# -----------------------------------------------------------------------------
+*.prof
+*.lprof
+*.cachegrind
+profile_results/
+
+# -----------------------------------------------------------------------------
+# Project Specific
+# -----------------------------------------------------------------------------
+# Market data cache
+market_cache/
+.market_data/
+
+# Risk calculation outputs
+risk_outputs/
+
+# Experiment tracking
+experiments/
+mlruns/
+wandb/
+
+# Signatory cache
+.signatory_cache/
+

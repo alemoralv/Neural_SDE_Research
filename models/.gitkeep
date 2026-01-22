@@ -1,0 +1,4 @@
+# This directory contains trained model weights (excluded from git)
+# Train your own models using:
+#   python main.py train-market --data-source stock --ticker GOOGL --epochs 150
+#   python main.py train-agent --epochs 80 --risk-aversion 1.0

@@ -1,0 +1,3 @@
+# This directory contains market data files (excluded from git)
+# Run: python main.py train-market --data-source stock --ticker GOOGL
+# to download and process stock data
